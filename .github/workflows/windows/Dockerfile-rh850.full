@@ -64,7 +64,7 @@ RUN `
 
 # Install the IAR LMSC Tools
 RUN `
-    $latestLMSC = (Invoke-WebRequest -Uri 'https://updates.iar.com/?product=LMSCDAEMON&version=1.14' -UseBasicParsing).Links | `
+    $latestLMSC = (Invoke-WebRequest -Uri 'https://updates.iar.com/?product=LMSCDAEMON' -UseBasicParsing).Links | `
       Where-Object { $_.href -like '*.exe' } | Select-Object -ExpandProperty href; `
     $fileName = (Split-Path -Path "$latestLMSC" -Leaf); `
     Invoke-WebRequest -Uri "$latestLMSC" -OutFile "$fileName" -UseBasicParsing; `
